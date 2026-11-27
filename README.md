@@ -8,18 +8,23 @@ An entry for make.fun's **news-image-20261126** bounty: sum up one day's
 world news in a single image.
 
 The page is a classic broadsheet front page — blackletter nameplate,
-folio lines, justified serif columns — carrying **45 stories** from
-Thursday 26 November 2026: 3 heroes, 12 cards and 30 one-line briefs,
+folio lines, justified serif columns — carrying **46 stories** from
+Thursday 26 November 2026: 3 heroes, 12 cards and 31 one-line briefs,
 plus a dot-matrix world map with a numbered pin for each of the first
 15 stories.
 
-Accuracy was the design brief. Every story on the page happened, or
-was first reported, on 26 November 2026. Stories that much of the
-field dates to Wednesday — the U.S. tariff announcement, the Ras
-Tanura strike reports, the Cairo tanker fire, the Shenzhou-24
-docking and more — are not printed as Thursday news; they are named
-in the red **DATE CHECK — LEFT OUT ON PURPOSE** box at the foot of
-the page instead.
+Accuracy was the design brief, and this edition was audited for it.
+Every story on the page was checked claim by claim on 27 November
+2026 (the full record is in `fact-check-v6-claim-log.md`): the date
+verified as Thursday's news against two independent sources, the
+numbers and names checked against the wires. The audit dropped 19
+stories the previous edition had printed — among them a Tuesday
+verdict, a treaty signed on Wednesday but dated Thursday, and a
+recirculated 2022 study — and they, like the wrong-day stories much
+of the field prints (the U.S. tariff announcement, the Ras Tanura
+strike reports, the Cairo tanker fire), are named in the red
+**DATE CHECK — LEFT OUT ON PURPOSE** box at the foot of the page
+instead of being printed as Thursday news.
 
 ## Run it
 
@@ -45,9 +50,14 @@ outlines in `data/`, so it runs with no network.
 - `main.py` — entry point; builds the page and saves `entry.png`.
 - `layout.py` — the page assembly: folio, nameplate, heroes, cards,
   briefs beside the map, the date-check box, the footer.
-- `content.py` — the 45 stories (heroes, cards, briefs) and the
+- `content.py` — the 46 stories (heroes, cards, briefs) and the
   date-check text. Facts condensed from the day's reporting, never
   invented.
+- `stories-final-46.md` — the 46 stories, listed.
+- `fact-check-v6-claim-log.md` — the claim-by-claim audit of the
+  previous edition and the verification record for this one.
+- `design-philosophy-v6.md` — "Dateline Gravity", the design
+  philosophy this edition's page expresses.
 - `mapdraw.py` — the dot-matrix world map: land is sampled from
   public country outlines (`data/countries.geo.json`, from the
   johan/world.geo.json collection) by point-in-polygon tests.

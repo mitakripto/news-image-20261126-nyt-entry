@@ -18,29 +18,29 @@ LAT0, LAT1 = 82.0, -58.0          # top, bottom (Antarctica cropped)
 LAND = (110, 122, 143)
 WHITE = (250, 248, 242)
 
-# (number, lon, lat, region) — stories 1–15 in page order (v5)
+# (number, lon, lat, region) — stories 1–15 in page order (v6)
 PINS = [
     (1, -74.6, 41.6, "N. AMERICA"),     # New York (Macy's parade)
-    (2, 5.5, 50.2, "EUROPE"),           # Brussels (EU summit)
-    (3, 30.5, 50.4, "EUROPE"),          # Kyiv (Russian strikes)
-    (4, 52.5, 36.8, "MIDDLE EAST"),     # Tehran (Iran warning)
-    (5, 34.8, 33.8, "MIDDLE EAST"),     # Gaza
-    (6, 25.5, -1.5, "AFRICA"),          # DR Congo (Ebola)
-    (7, -71.4, 38.6, "ASIA"),           # Brooklyn (Huawei trial)
-    (8, 38.2, 31.2, "MIDDLE EAST"),     # Jerusalem (Netanyahu trial)
-    (9, 124.6, 40.6, "ASIA"),           # Pyongyang (Kim)
-    (10, -3.7, 40.4, "EUROPE"),         # Madrid (Spain votes)
-    (11, 128.6, 36.2, "ASIA"),          # Seoul (Bank of Korea)
+    (2, 3.0, 51.6, "EUROPE"),           # Brussels (EU summit)
+    (3, 47.9, 29.4, "MIDDLE EAST"),     # Kuwait City (drone attack)
+    (4, 34.3, 31.5, "MIDDLE EAST"),     # Gaza (strikes)
+    (5, 29.5, 1.8, "AFRICA"),           # DR Congo, Ituri (Ebola)
+    (6, 30.7, 46.5, "EUROPE"),          # Odesa (grain ships)
+    (7, 123.5, 41.5, "ASIA"),           # Pyongyang (Kim)
+    (8, -3.7, 40.4, "EUROPE"),          # Madrid (Spain votes)
+    (9, 129.5, 35.0, "ASIA"),           # Seoul (Bank of Korea)
+    (10, 106.8, -6.6, "ASIA"),          # Bogor (gold mine flood)
+    (11, 12.0, 48.6, "EUROPE"),         # Frankfurt (ECB)
     (12, 114.2, 22.3, "ASIA"),          # Hong Kong (fire anniversary)
-    (13, 37.6, 55.8, "EUROPE"),         # Moscow (leaked losses)
-    (14, 159.9, -9.4, "OCEANIA"),       # Honiara (security treaty)
-    (15, 106.8, -6.2, "ASIA"),          # Jakarta (gold mine flood)
+    (13, 4.5, 37.5, "EUROPE"),          # Ibiza (tanker)
+    (14, -66.9, 10.5, "S. AMERICA"),    # Caracas (Venezuela)
+    (15, -5.5, 53.8, "EUROPE"),         # London (net migration)
 ]
 
-CAPTION = ("1 New York · 2 Brussels · 3 Kyiv · 4 Tehran · 5 Gaza · "
-           "6 DR Congo · 7 Brooklyn · 8 Jerusalem · 9 Pyongyang · "
-           "10 Madrid · 11 Seoul · 12 Hong Kong · 13 Moscow · "
-           "14 Honiara · 15 Jakarta")
+CAPTION = ("1 New York · 2 Brussels · 3 Kuwait City · 4 Gaza · "
+           "5 DR Congo · 6 Odesa · 7 Pyongyang · 8 Madrid · "
+           "9 Seoul · 10 Bogor · 11 Frankfurt · 12 Hong Kong · "
+           "13 Ibiza · 14 Caracas · 15 London")
 
 _rings = None
 

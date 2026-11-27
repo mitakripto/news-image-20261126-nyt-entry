@@ -35,7 +35,7 @@ def folio(p):
     p.tracked_left(ML, 19, "", f, 0.4)
     p.tracked(CX, 19, "THURSDAY, NOVEMBER 26, 2026",
               F("serif_b", 10.5), 0.5, NAVY)
-    p.tracked_right(MR, 19, "ONE PAGE · 45 STORIES", f, 0.4)
+    p.tracked_right(MR, 19, "ONE PAGE · 46 STORIES", f, 0.4)
     p.line(ML, 36, MR, 0.8)
 
 
@@ -80,8 +80,8 @@ def subfolio(p):
     f = F("serif", 9.3)
     p.tracked_left(ML, 130, "THURSDAY, NOVEMBER 26, 2026", f, 0.3)
     p.tracked(CX + 16, 130,
-              "N. AMERICA 5 · EUROPE 11 · ASIA 9 · MIDDLE EAST 6 · "
-              "AFRICA 8 · OCEANIA 3 · S. AMERICA 2 · SCIENCE 1",
+              "N. AMERICA 6 · EUROPE 17 · ASIA 10 · MIDDLE EAST 3 · "
+              "AFRICA 4 · OCEANIA 3 · S. AMERICA 1 · SCIENCE 2",
               F("serif_b", 9.3), 0.3, NAVY)
     p.tracked_right(MR, 130, "PRESS TIME 13:00 UTC", f, 0.3)
     p.line(ML, 146, MR, 0.8)
@@ -90,7 +90,7 @@ def subfolio(p):
 def lead_story(p, y):
     h = content.HERO_LEAD
     p.tracked(331, y, h["kicker"], F("sans_b", 10.5), 1.2, NAVY)
-    y = p.headline(331, y + 15, h["headline"], HEADLINE_FONT, 606, 34,
+    y = p.headline(331, y + 14, h["headline"], HEADLINE_FONT, 606, 34,
                    max_lines=3)
     y += 2
     fd = F("serif_i", 13.5)
@@ -106,7 +106,7 @@ def lead_story(p, y):
     col_w, gap = 194, 12
     bottom = y
     for i, col in enumerate(h["cols"]):
-        end = p.flow(ML + i * (col_w + gap), y, col, fb, col_w, 13.5,
+        end = p.flow(ML + i * (col_w + gap), y, col, fb, col_w, 12.9,
                      justify=True)
         bottom = max(bottom, end)
     return bottom
@@ -129,16 +129,13 @@ def rail_story(p, y):
     yy += 8
     p.text((x0 + x1) / 2, yy, h["pull"], F("serif_i", 13), BURGUNDY,
            anchor="ma")
-    yy += 30
+    yy += 24
     p.line(x0, yy, x1, 0.8, NAVY)
     yy += 7
     p.tracked((x0 + x1) / 2, yy, "THE DAY IN NUMBERS", F("sans_b", 9.5),
               1.1, NAVY)
     yy += 15
-    nums = ("€2 trillion — the budget on the table  ·  €45bn — "
-            "Ukraine loan at stake  ·  100 — years of the Macy’s "
-            "parade  ·  12,000+ — Ebola cases  ·  500,000 — Russian "
-            "troops lost, leaked data says")
+    nums = content.DAY_NUMBERS
     yy = p.flow(x0, yy, nums, F("serif", 10.3), w, 12.8, justify=True)
     return yy + 4
 
@@ -150,7 +147,7 @@ def band_story(p, y):
     fd = F("serif_i", 12.5)
     for ln in p.wrap(h["deck"], fd, 900):
         p.text(CX, y, ln, fd, anchor="ma")
-        y += 16
+        y += 15.5
     return y + 4
 
 
@@ -180,15 +177,15 @@ def cards(p, y):
             for ln in lines:
                 p.text(x, yy, ln, fh)
                 yy += size * 1.12
-            yy = p.flow(x, yy + 1.5, body, F("serif", 9.9), col_w,
-                        11.2)
+            yy = p.flow(x, yy + 1.5, body, F("serif", 9.5), col_w,
+                        10.2)
             row_bottom = max(row_bottom, yy)
             if c:
                 p.vline(x - 7.25, y - 3, y + 52, 0.6)
-        y = row_bottom + 3
+        y = row_bottom + 2
         if row < 2:
             p.line(ML, y, MR, 0.6)
-            y += 6
+            y += 5
     return y
 
 
@@ -210,7 +207,7 @@ def briefs_map(p, y):
     cols = [content.BRIEFS[:half], content.BRIEFS[half:]]
     x0s = [486, 749]
     col_w = 249
-    pitch = 11.0
+    pitch = 9.9
     bottom = y
     for ci, col in enumerate(cols):
         yy = y
@@ -260,16 +257,16 @@ def briefs_labels(p, y, pitch=12.4):
 
 def date_check(p, y):
     """A bordered box naming the wrong-day stories left out."""
-    lines = p.wrap(content.DATE_CHECK, F("serif", 9.2), MR - ML - 24)
-    box_h = 24 + len(lines) * 12.2 + 7
+    lines = p.wrap(content.DATE_CHECK, F("serif", 8.7), MR - ML - 24)
+    box_h = 20 + len(lines) * 10.9 + 7
     p.d.rectangle([ML * 2, y * 2, MR * 2, (y + box_h) * 2],
                   outline=BURGUNDY, width=2)
     p.tracked_left(ML + 12, y + 7, "DATE CHECK — LEFT OUT ON PURPOSE",
                    F("sans_b", 8.6), 0.9, BURGUNDY)
-    yy = y + 22
+    yy = y + 19
     for ln in lines:
-        p.text(ML + 12, yy, ln, F("serif", 9.2))
-        yy += 12.2
+        p.text(ML + 12, yy, ln, F("serif", 8.7))
+        yy += 10.9
     return y + box_h
 
 
@@ -280,14 +277,14 @@ def footer(p):
     f = F("serif", 8.6)
     p.text(CX, y + 8,
            "Continued on Page 1 — there is no other page.   ·   Every "
-           "story on this page happened, or was first reported, on "
-           "Thursday 26 November 2026.   ·   Sources: OneTurn News day "
-           "page (887 headlines), Open Chronicle, Morning Briefing "
-           "#228, Inshorts, wire reports. Claims are attributed, not "
-           "stated as fact.", f, anchor="ma")
+           "story here is Thursday’s news, checked claim by claim; "
+           "where news broke the night before, the page says so.   "
+           "·   Sources: Reuters, AP, CNN, ONS and other wires.",
+           f, anchor="ma")
     p.text(CX, y + 20,
-           "Wrong-day stories are named in the date check above; "
-           "none is printed here as Thursday’s news.",
+           "Wrong-day stories — including several the first edition "
+           "of this page printed — are named in the date check "
+           "above; none is printed here as Thursday’s news.",
            F("serif_i", 8.2), anchor="ma")
 
 
@@ -304,7 +301,7 @@ def build(p=None):
     top_bottom = max(lead_bottom, rail_bottom)
     p.vline(650, y - 2, top_bottom, 0.7)
 
-    y = top_bottom + 7
+    y = top_bottom + 5
     p.line(ML, y, MR, 0.9)
     y = band_story(p, y + 7)
 
@@ -313,13 +310,13 @@ def build(p=None):
     y += 10
     y = section_head(p, y, "TWELVE MORE STORIES", "THE CARDS")
     y = cards(p, y + 2)
-    y = section_head(p, y + 4, "NEWS SUMMARY", "THIRTY MORE STORIES")
+    y = section_head(p, y + 2, "NEWS SUMMARY", "THIRTY-ONE MORE STORIES")
     if BRIEFS_MODE == "labels":
         fill = max(12.4, (978 - (y + 2)) / 13)
         briefs_labels(p, y + 2, pitch=fill)
     else:
         bottom = briefs_map(p, y + 2)
-        date_check(p, bottom + 6)
+        date_check(p, bottom + 5)
 
     footer(p)
     return p.finish()
