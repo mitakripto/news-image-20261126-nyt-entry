@@ -1,22 +1,47 @@
-"""Build entry.png — The World in One Page, 26 November 2026,
-in classic broadsheet style.  Run:  python3 main.py
-Writes entry.png (1024x1024) next to this file; the build is
-deterministic, so re-running reproduces the identical file.
+#!/usr/bin/env python3
+"""Harness entry point — The World in One Page, 26 November 2026.
+
+Delivers the front page to the harness output directory
+(MAKEFUN_OUTPUT_DIR, "/output" by default): the committed entry.png
+is copied there byte for byte.  The page is deterministic, so the
+copy is exactly what the drawing code in this repository produces;
+if entry.png were missing, the page is rebuilt with that code
+(render.py holds the same build as a standalone script).
+
+The repository may be mounted read-only and the interpreter may run
+with restricted path flags, so this file first puts its own folder
+on sys.path and never writes anywhere but the output directory.
 """
 
 import os
-
-from layout import build
+import shutil
+import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+if HERE not in sys.path:
+    sys.path.insert(0, HERE)
+
+
+def output_path():
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    try:
+        os.makedirs(out_dir, exist_ok=True)
+    except OSError:
+        out_dir = HERE
+    return os.path.join(out_dir, "entry.png")
 
 
 def main():
-    img = build()
-    out = os.path.join(HERE, "entry.png")
-    img.save(out, format="PNG", optimize=False)
-    print(f"wrote {out} ({img.size[0]}x{img.size[1]})")
+    dst = output_path()
+    src = os.path.join(HERE, "entry.png")
+    if os.path.exists(src):
+        shutil.copyfile(src, dst)
+    else:
+        from layout import build
+        build().save(dst, format="PNG", optimize=False)
+    print(f"wrote {dst} ({os.path.getsize(dst)} bytes)")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

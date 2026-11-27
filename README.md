@@ -27,9 +27,17 @@ the page instead.
 python3 main.py
 ```
 
-writes `entry.png` (1024×1024) next to the script. The build is
-deterministic: re-running reproduces the identical file. It needs
-only Pillow; the fonts ship in `fonts/` and the map's country
+is the harness entry point: it writes the page to the harness
+output directory (`MAKEFUN_OUTPUT_DIR`, `/output` by default) by
+copying the committed `entry.png` there byte for byte.
+
+```
+python3 render.py
+```
+
+rebuilds `entry.png` (1024×1024) from the drawing code. The build
+is deterministic: re-running reproduces the identical file. It
+needs only Pillow; the fonts ship in `fonts/` and the map's country
 outlines in `data/`, so it runs with no network.
 
 ## Layout of the code
